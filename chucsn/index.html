@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc mừng sinh nhật Trần Gia Khánh</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #2a1a4b 0%, #0a0317 45%, #06030d 100%);
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      padding: 40px 20px 80px;
+      z-index: 1;
+    }
+
+    .title {
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.25), 0 0 60px rgba(255, 177, 77, 0.3);
+      margin-bottom: 0.6em;
+    }
+
+    .subtitle {
+      font-size: clamp(1.2rem, 2vw, 2rem);
+      color: #f8d987;
+      margin-bottom: 1.8em;
+      text-shadow: 0 0 18px rgba(248, 217, 135, 0.4);
+    }
+
+    .message {
+      font-size: clamp(1rem, 1.4vw, 1.4rem);
+      line-height: 1.75;
+      max-width: 760px;
+      margin: 0 auto;
+      color: #e7d5c4;
+    }
+
+    .firework {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffd68c, #d68c3c 50%, #4b2f1a);
+      box-shadow: 0 0 20px rgba(255, 207, 114, 0.4);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      animation: rise 1.2s ease-out forwards;
+    }
+
+    .firework::before,
+    .firework::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, rgba(255,255,255,0.9), rgba(255,255,255,0) 45%);
+      transform: translate(-10%, -10%);
+      opacity: 0.8;
+    }
+
+    .spark {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 215, 120, 0.9);
+      box-shadow: 0 0 14px rgba(255, 215, 120, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      animation: sparkFly 1s ease-out forwards;
+    }
+
+    .ground {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 90%;
+      height: 140px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.05) 20%, rgba(255,255,255,0.12) 100%);
+      filter: blur(0.75px);
+    }
+
+    .cookie {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 120px;
+      height: 120px;
+      margin: 28px auto 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffd58b 0%, #d78f47 50%, #8d5a2f 100%);
+      box-shadow: inset -12px -10px 26px rgba(255,255,255,0.2), inset 16px 14px 30px rgba(0,0,0,0.18), 0 20px 50px rgba(0,0,0,0.18);
+      position: relative;
+    }
+
+    .cookie::before,
+    .cookie::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(70, 34, 14, 0.75);
+      filter: blur(0.5px);
+    }
+
+    .cookie::before {
+      width: 42px;
+      height: 42px;
+      top: 18px;
+      left: 16px;
+    }
+
+    .cookie::after {
+      width: 30px;
+      height: 30px;
+      bottom: 18px;
+      right: 16px;
+    }
+
+    .crumb {
+      position: absolute;
+      width: 16px;
+      height: 12px;
+      border-radius: 10px 14px 14px 10px;
+      background: rgba(95, 47, 20, 0.9);
+      transform-origin: center;
+    }
+
+    .crumb:nth-child(1) { top: 50px; left: 18px; transform: rotate(-16deg); }
+    .crumb:nth-child(2) { top: 20px; right: 26px; transform: rotate(18deg) scale(0.9); }
+    .crumb:nth-child(3) { bottom: 28px; left: 36px; transform: rotate(-34deg) scale(0.95); }
+    .crumb:nth-child(4) { bottom: 20px; right: 36px; transform: rotate(40deg); }
+    .crumb:nth-child(5) { top: 42px; left: 64px; transform: rotate(9deg) scale(0.9); }
+
+    @keyframes rise {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+      20% { opacity: 1; transform: translate(-50%, -200%) scale(1); }
+      70% { opacity: 1; transform: translate(-50%, -200%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+    }
+
+    @keyframes sparkFly {
+      0% { opacity: 0.95; transform: translate(0,0) scale(0.75); }
+      60% { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.5); }
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #ffa949 0%, #d96c2f 100%);
+      color: #321200;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 16px 30px rgba(255, 144, 60, 0.25);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 38px rgba(255, 144, 60, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="title">Chúc mừng sinh nhật</div>
+    <div class="subtitle">Trần Gia Khánh</div>
+    <div class="message">
+      Chúc bạn một tuổi mới ngập tràn niềm vui, may mắn và thành công.<br>
+      Mong rằng mỗi ngày đều là một lễ hội đáng nhớ, giống như pháo hoa bánh quy lung linh trên bầu trời đêm.
+    </div>
+    <div class="cookie" aria-hidden="true">
+      <span class="crumb"></span>
+      <span class="crumb"></span>
+      <span class="crumb"></span>
+      <span class="crumb"></span>
+      <span class="crumb"></span>
+    </div>
+    <button class="button" id="sparkBtn">Bật pháo hoa</button>
+  </div>
+
+  <div class="ground"></div>
+
+  <script>
+    const body = document.body;
+    const sparkBtn = document.getElementById('sparkBtn');
+
+    function randomRange(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createFirework() {
+      const firework = document.createElement('div');
+      firework.className = 'firework';
+      const left = randomRange(15, 85);
+      const top = randomRange(60, 85);
+      firework.style.left = left + '%';
+      firework.style.top = top + '%';
+      firework.style.animationDuration = randomRange(0.9, 1.4) + 's';
+      body.appendChild(firework);
+
+      const sparkCount = 16;
+      for (let i = 0; i < sparkCount; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        const angle = Math.PI * 2 * (i / sparkCount) + randomRange(-0.2, 0.2);
+        const distance = randomRange(70, 150);
+        spark.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+        spark.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+        spark.style.animationDuration = randomRange(0.8, 1.2) + 's';
+        const hue = randomRange(26, 45);
+        spark.style.background = `hsla(${hue}, 100%, 70%, 0.94)`;
+        spark.style.boxShadow = `0 0 16px hsla(${hue}, 100%, 75%, 0.8)`;
+        firework.appendChild(spark);
+      }
+
+      setTimeout(() => firework.remove(), 1600);
+    }
+
+    function launchFireworks(count = 8) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(createFirework, i * 220);
+      }
+    }
+
+    sparkBtn.addEventListener('click', () => launchFireworks(12));
+    setInterval(() => launchFireworks(4), 3500);
+  </script>
+</body>
+</html>
